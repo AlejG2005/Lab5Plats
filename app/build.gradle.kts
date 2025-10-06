@@ -57,6 +57,17 @@ dependencies {
     debugImplementation(libs.androidx.compose.ui.tooling)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
 
+
+
+    // Compose BOM + Material3 ya los tenías
+    implementation(platform("androidx.compose:compose-bom:2024.10.01"))
+    implementation("androidx.compose.material3:material3:1.3.0")
+
+    // ViewModel + coroutines + StateFlow en UI
+    implementation("androidx.lifecycle:lifecycle-viewmodel-ktx:2.8.6")
+    implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.8.6")
+    implementation("androidx.lifecycle:lifecycle-runtime-compose:2.8.6") // para collectAsStateWithLifecycle
+
     // Retrofit + Gson
     implementation("com.squareup.retrofit2:retrofit:2.11.0")
     implementation("com.squareup.retrofit2:converter-gson:2.11.0")
@@ -72,7 +83,5 @@ dependencies {
     implementation("io.coil-kt:coil-compose:2.6.0")
     implementation(platform("androidx.compose:compose-bom:2024.10.01"))
     implementation("androidx.compose.material3:material3:1.3.0")
-
-    // 🔽 agrega esto
     implementation("androidx.compose.material:material-icons-extended")
 }

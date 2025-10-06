@@ -12,40 +12,52 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import coil.compose.AsyncImage
+import com.example.lab5.ui.MainViewModel
 import com.example.lab5.util.idFromUrl
 import com.example.lab5.util.listThumbUrl
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun PokemonListScreen(
-    vm: PokemonListViewModel = viewModel(),
-    onPokemonClick: (String) -> Unit
+    onPokemonClick: (String) -> Unit,
+    vm: MainViewModel = viewModel()
 ) {
-    val state by vm.uiState
+    // Ahora usamos StateFlow del MainViewModel
+    val state by vm.listState.collectAsStateWithLifecycle()
+    LaunchedEffect(Unit) { vm.loadFirst100() }
 
     Scaffold(
         topBar = { TopAppBar(title = { Text("MainFragment") }) }
     ) { padding ->
         when {
             state.loading -> Box(
-                modifier = Modifier.fillMaxSize().padding(padding),
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(padding),
                 contentAlignment = Alignment.Center
             ) {
                 CircularProgressIndicator()
             }
+
             state.error != null -> Box(
-                modifier = Modifier.fillMaxSize().padding(padding).padding(16.dp),
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(padding)
+                    .padding(16.dp),
                 contentAlignment = Alignment.Center
             ) {
                 Text("Error: ${state.error}")
             }
+
             else -> {
                 LazyColumn(
                     modifier = Modifier
